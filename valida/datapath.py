@@ -758,8 +758,6 @@ class MapOrListValue(ContainerValue):
 
 
 def resolve_implicit_types(path):
-
-    types = []
     for i in path:
 
         # Note: we don't support "complex mappings" from YAML where keys are themselves
@@ -772,6 +770,8 @@ def resolve_implicit_types(path):
         types.append(type_i)
 
     return types
+
+    types = []
 
 
 def validate_rule_paths(rules):

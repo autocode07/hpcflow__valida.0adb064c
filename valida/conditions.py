@@ -697,7 +697,8 @@ class ConditionBinaryOp(ConditionLike):
             raise TypeError("Cannot combine `Key` and `Index` conditions.")
 
     def __repr__(self):
-        return f"{self.__class__.__name__}({self.children[0]}, {self.children[1]})"
+        """TODO: Implement this function"""
+        return f"({self.children[0]!r} {self.FLATTEN_SYMBOL} {self.children[1]!r})"
 
     def __eq__(self, other):
         if type(self) is type(other) and (

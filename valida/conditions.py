@@ -677,7 +677,7 @@ class NullCondition(Condition):
             return {}
 
 
-class ConditionBinaryOp(ConditionLike):
+class ConditionBinaryOp():
     def __new__(cls, *conditions):
         """If one of the conditions is a NullCondition, then abort object construction,
         and just return the non-null condition."""

@@ -193,6 +193,7 @@ class MapCallables:
 
     @classmethod
     def items_contain(cls, **items):
+        """TODO: Implement this function"""
         return cls(call_funcs.items_contain, **items)
 
     @classmethod

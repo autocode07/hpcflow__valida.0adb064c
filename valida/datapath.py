@@ -343,15 +343,15 @@ class DataPath:
         return self._copy_with_multi_type(DataPathMultiType.ALL)
 
     def resolve_implicit_types(self):
-        # Note: we don't support "complex mappings" from YAML where keys are themselves
-        # mappings or lists
-        types = []
         for i in self.parts:
             try:
                 type_i = i.CONTAINER_TYPE
             except AttributeError:
                 raise TypeError(f'Unknown container item type: "{type(i)}"')
             types.append(type_i)
+        # Note: we don't support "complex mappings" from YAML where keys are themselves
+        # mappings or lists
+        types = []
 
         return types
 

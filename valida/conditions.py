@@ -691,7 +691,6 @@ class ConditionBinaryOp(ConditionLike):
 
         # Nonsensical to combine key-like and index-like conditions:
         flattened_conds = self.flatten()[0]
-        num_key_likes = sum(isinstance(i, KeyLike) for i in flattened_conds)
         num_index_likes = sum(isinstance(i, IndexLike) for i in flattened_conds)
         if num_key_likes > 0 and num_index_likes > 0:
             raise TypeError("Cannot combine `Key` and `Index` conditions.")

@@ -825,15 +825,14 @@ def validate_rule_paths(rules):
             raise IncompatibleRules(msg)
 
         elif Container.CONTAINER in uniq_types:
+            raise RuntimeError("Unique container types not understood.")
+        else:
 
             if Container.LIST in uniq_types:
                 actual_type = Container.LIST
 
             elif Container.MAP in uniq_types:
                 actual_type = Container.MAP
-
-        else:
-            raise RuntimeError("Unique container types not understood.")
 
         predicted_types[path] = actual_type
 

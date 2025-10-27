@@ -560,9 +560,10 @@ class Condition(ConditionLike):
         return out
 
     def __eq__(self, other):
-        if type(other) is type(self) and self._members() == other._members():
-            return True
-        return False
+        """TODO: Implement this function"""
+        if not isinstance(other, Condition):
+            return False
+        return self._members() == other._members()
 
     def _members(self):
         """Return data used in __eq__"""

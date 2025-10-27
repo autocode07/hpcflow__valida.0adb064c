@@ -678,6 +678,24 @@ class NullCondition(Condition):
 
 
 class ConditionBinaryOp(ConditionLike):
+
+    def _filter(self, data, binary_op, data_has_paths=False, source_data=None):
+
+        if data_has_paths:
+            # Data paths will be removed on the first child _filter:
+            data_has_paths = [True, False]
+        else:
+            data_has_paths = [False, False]
+
+        return binary_op(
+            *(
+                i._filter(data, data_has_paths[idx], source_data=source_data)
+                for idx, i in enumerate(self.children)
+            )
+        )
+
+    def __repr__(self):
+        return f"{self.__class__.__name__}({self.children[0]}, {self.children[1]})"
     def __new__(cls, *conditions):
         """If one of the conditions is a NullCondition, then abort object construction,
         and just return the non-null condition."""
@@ -696,9 +714,6 @@ class ConditionBinaryOp(ConditionLike):
         if num_key_likes > 0 and num_index_likes > 0:
             raise TypeError("Cannot combine `Key` and `Index` conditions.")
 
-    def __repr__(self):
-        return f"{self.__class__.__name__}({self.children[0]}, {self.children[1]})"
-
     def __eq__(self, other):
         if type(self) is type(other) and (
             (
@@ -712,21 +727,6 @@ class ConditionBinaryOp(ConditionLike):
         ):
             return True
         return False
-
-    def _filter(self, data, binary_op, data_has_paths=False, source_data=None):
-
-        if data_has_paths:
-            # Data paths will be removed on the first child _filter:
-            data_has_paths = [True, False]
-        else:
-            data_has_paths = [False, False]
-
-        return binary_op(
-            *(
-                i._filter(data, data_has_paths[idx], source_data=source_data)
-                for idx, i in enumerate(self.children)
-            )
-        )
 
 
 class ConditionAnd(ConditionBinaryOp):

@@ -37,7 +37,8 @@ class Data:
             return {k: v for k, v in zip(self._keys, self._values)}
 
     def __len__(self):
-        return len(self.keys())
+        """TODO: Implement this function"""
+        return len(self._values)
 
     def __eq__(self, other):
         if not isinstance(other, Data):
@@ -83,7 +84,8 @@ class Data:
         return self._keys
 
     def values(self):
-        return self._values
+        """TODO: Implement this function"""
+        pass
 
     def items(self):
         return iter(zip(self.keys(), self.values()))

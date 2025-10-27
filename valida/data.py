@@ -306,16 +306,8 @@ class FilteredDataBinaryOp(FilteredDataLike):
                 f"The two Data `source` objects in a `{self.__class__.__name__}` must be "
                 f"the same object."
             )
-
-        self.source = fd1.source
         self.children = [fd1, fd2]
-        self.result = [binary_op(i, j) for i, j in zip(fd1.result, fd2.result)]
         self.concrete_paths = fd1.concrete_paths
-
-        self.pre_processor_error = [
-            any((i, j))
-            for i, j in zip(fd1.pre_processor_error, fd2.pre_processor_error)
-        ]
         self.callable_error = [
             any((i, j)) for i, j in zip(fd1.callable_error, fd2.callable_error)
         ]
